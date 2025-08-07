@@ -1,38 +1,529 @@
-.App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+﻿.App {
+  min-height: 100vh;
+  background-color: #f5f7fa;
 }
 
 .App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  padding: 30px;
+  color: white;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.App-header h1 {
+  margin: 0;
+  font-size: 2.5em;
+  font-weight: 600;
+}
+
+.App-header p {
+  margin: 10px 0 0 0;
+  opacity: 0.9;
+  font-size: 1.1em;
+}
+
+.App-main {
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.diagnosis-form {
+  background: white;
+  padding: 0;
+  border-radius: 12px;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+
+.form-section {
+  padding: 30px;
+  border-bottom: 1px solid #eee;
+}
+
+.form-section:last-of-type {
+  border-bottom: none;
+}
+
+.form-section h3 {
+  margin: 0 0 20px 0;
+  color: #333;
+  font-size: 1.3em;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #555;
+  font-size: 0.95em;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #e1e4e8;
+  border-radius: 6px;
+  font-size: 16px;
+  font-family: inherit;
+  transition: border-color 0.3s;
+  box-sizing: border-box;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #2a5298;
+}
+
+.input-with-button {
   display: flex;
-  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.input-with-button input {
+  flex: 1;
+}
+
+.input-with-button button {
+  padding: 12px 20px;
+  background-color: #2a5298;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s;
+}
+
+.input-with-button button:hover {
+  background-color: #1e3c72;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  background-color: #e3f2fd;
+  color: #1976d2;
+  padding: 6px 12px;
+  border-radius: 16px;
+  font-size: 14px;
+}
+
+.vitals-grid,
+.exam-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.submit-button {
+  width: 100%;
+  padding: 20px;
+  background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
+  color: white;
+  border: none;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.submit-button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  transform: translateY(-1px);
+}
+
+.submit-button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.error-message {
+  background-color: #fee;
+  color: #c33;
+  padding: 20px;
+  border-radius: 8px;
+  margin: 20px 0;
+}
+
+.diagnosis-results {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+  margin-top: 30px;
+}
+
+.diagnosis-results h2 {
+  color: #333;
+  margin-top: 0;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 15px;
+}
+
+.disease-function {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 25px;
+}
+
+.function-metrics {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 20px;
+}
+
+.metric {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.metric .label {
+  font-weight: 600;
+  color: #666;
+}
+
+.metric .value {
+  font-size: 1.2em;
+  color: #2a5298;
+  font-weight: 700;
+}
+
+.feature-importance {
+  margin-top: 20px;
+}
+
+.importance-bar {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  gap: 10px;
+}
+
+.feature-name {
+  width: 120px;
+  font-weight: 600;
+  color: #666;
+  text-transform: capitalize;
+}
+
+.bar-container {
+  flex: 1;
+  height: 20px;
+  background-color: #e1e4e8;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.bar {
+  height: 100%;
+  background: linear-gradient(90deg, #4caf50 0%, #2196f3 100%);
+  transition: width 0.5s ease;
+}
+
+.importance-value {
+  width: 50px;
+  text-align: right;
+  font-weight: 600;
+  color: #333;
+}
+
+.diagnosis-list {
+  margin-top: 15px;
+}
+
+.diagnosis-item {
+  background: #f8f9fa;
+  border: 1px solid #e1e4e8;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 15px;
+  transition: all 0.3s;
+}
+
+.diagnosis-item:hover {
+  border-color: #2a5298;
+  box-shadow: 0 2px 10px rgba(42, 82, 152, 0.1);
+}
+
+.diagnosis-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 10px;
+}
+
+.rank {
+  background: #2a5298;
+  color: white;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  font-weight: 600;
+}
+
+.code {
+  font-weight: 700;
+  color: #333;
+  font-size: 1.1em;
+}
+
+.probability {
+  margin-left: auto;
+  font-size: 1.2em;
+  font-weight: 700;
+  color: #2a5298;
+}
+
+.description {
+  margin: 10px 0;
+  color: #666;
+  line-height: 1.5;
+}
+
+.confidence-scores {
+  display: flex;
+  gap: 20px;
+  margin-top: 10px;
+  font-size: 0.9em;
+}
+
+.confidence-scores span {
+  color: #666;
+  background: #e3f2fd;
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+.progression {
+  margin-top: 30px;
+  padding-top: 30px;
+  border-top: 2px solid #eee;
+}
+
+.progression-timeline {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  position: relative;
+}
+
+.progression-timeline::before {
+  content: '';
+  position: absolute;
+  top: 15px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #e1e4e8;
+  z-index: 0;
+}
+
+.progression-stage {
+  position: relative;
+  text-align: center;
+  z-index: 1;
+}
+
+.stage-marker {
+  width: 30px;
+  height: 30px;
+  background: white;
+  border: 3px solid #2a5298;
+  border-radius: 50%;
+  margin: 0 auto 10px;
+}
+
+.stage-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.stage-name {
+  font-weight: 600;
+  color: #333;
+}
+
+.stage-probability {
+  color: #666;
+  font-size: 0.9em;
+}
+
+.diagnostic-confidence {
+  margin-top: 30px;
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.confidence-meter {
+  width: 100%;
+  height: 30px;
+  background: #e1e4e8;
+  border-radius: 15px;
+  overflow: hidden;
+  margin: 15px 0;
+}
+
+.confidence-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ff6b6b 0%, #ffd93d 50%, #4caf50 100%);
+  transition: width 0.5s ease;
+}
+
+.confidence-value {
+  font-size: 1.5em;
+  font-weight: 700;
+  color: #2a5298;
+}
+
+.system-info {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+  color: #666;
+  font-size: 0.9em;
+}
+
+@media (max-width: 768px) {
+  .App-header h1 {
+    font-size: 1.8em;
+  }
+  
+  .form-section {
+    padding: 20px;
+  }
+  
+  .vitals-grid,
+  .exam-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .function-metrics {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .progression-timeline {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .progression-timeline::before {
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    height: auto;
+  }
+}
+/* Laboratory Section Styles */
+.lab-input-section {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.lab-input-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  padding-top: 30px;
+}
+
+.checkbox-group label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.checkbox-group input[type="checkbox"] {
+  width: auto;
+  margin-right: 8px;
+}
+
+.add-lab-button {
+  background-color: #28a745;
   color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s;
 }
 
-.App-link {
-  color: #61dafb;
+.add-lab-button:hover {
+  background-color: #218838;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.lab-results-list {
+  margin-top: 20px;
+}
+
+.lab-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.lab-table th,
+.lab-table td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.lab-table th {
+  background-color: #f1f3f5;
+  font-weight: 600;
+  color: #333;
+}
+
+.lab-table tr.abnormal {
+  background-color: #fff3cd;
+}
+
+.lab-table tr:hover {
+  background-color: #f8f9fa;
+}
+
+.remove-button {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 8px;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.remove-button:hover {
+  background-color: #c82333;
 }
